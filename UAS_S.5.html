@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FarmGenZet - Menghubungkan Petani dengan Pasar Modern</title>
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome untuk Ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Chart.js untuk Grafik Statistik -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 antialiased">
+
+    <!-- 1. NAVIGASI (Sticky & Responsive) -->
+    <header class="bg-white/95 backdrop-blur-md shadow-sm sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <a href="#beranda" class="flex items-center space-x-2">
+                    <div class="bg-green-600 text-white p-2 rounded-lg shadow-sm">
+                        <i class="fa-solid fa-leaf text-xl"></i>
+                    </div>
+                    <span class="text-2xl font-extrabold text-green-700 tracking-tight">Farm<span class="text-gray-900">GenZet</span></span>
+                </a>
+
+                <!-- Menu Desktop -->
+                <nav class="hidden lg:flex space-x-7 font-medium text-gray-600 text-sm">
+                    <a href="#beranda" class="hover:text-green-600 transition">Beranda</a>
+                    <a href="#statistik" class="hover:text-green-600 transition">Data & Statistik</a>
+                    <a href="#produk" class="hover:text-green-600 transition">Produk Tani</a>
+                    <a href="#tentang" class="hover:text-green-600 transition">Tentang Kami</a>
+                    <a href="#layanan" class="hover:text-green-600 transition">Layanan</a>
+                    <a href="#kontak" class="hover:text-green-600 transition">Kontak</a>
+                </nav>
+
+                <!-- Tombol CTA Header (Desktop) -->
+                <div class="hidden md:flex items-center">
+                    <a href="https://wa.me/6289508151874?text=Halo%20FarmGenZet,%20saya%20ingin%20berkonsultasi%20mengenai%20kemitraan." target="_blank" class="bg-green-600 hover:bg-green-700 text-white font-semibold px-5 py-2.5 rounded-full transition shadow-md flex items-center gap-2 text-sm">
+                        <i class="fa-brands fa-whatsapp text-lg"></i> Hubungi Kami
+                    </a>
+                </div>
+
+                <!-- Tombol Hamburger (Mobile) -->
+                <div class="lg:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-gray-600 hover:text-green-600 focus:outline-none">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menu Mobile -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-gray-100 px-4 pt-2 pb-6 space-y-2 shadow-lg">
+            <a href="#beranda" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-green-600 hover:bg-green-50">Beranda</a>
+            <a href="#statistik" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-green-600 hover:bg-green-50">Data & Statistik</a>
+            <a href="#produk" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-green-600 hover:bg-green-50">Produk Tani</a>
+            <a href="#tentang" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-green-600 hover:bg-green-50">Tentang Kami</a>
+            <a href="#layanan" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-green-600 hover:bg-green-50">Layanan</a>
+            <a href="#kontak" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-green-600 hover:bg-green-50">Kontak</a>
+            <div class="pt-3">
+                <a href="https://wa.me/6289508151874?text=Halo%20FarmGenZet,%20saya%20ingin%20berkonsultasi." target="_blank" class="w-full bg-green-600 hover:bg-green-700 text-white font-semibold px-5 py-3 rounded-lg transition flex justify-center items-center gap-2">
+                    <i class="fa-brands fa-whatsapp text-lg"></i> Chat WhatsApp
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. HERO SECTION -->
+    <section id="beranda" class="relative bg-green-900 text-white overflow-hidden">
+        <div class="absolute inset-0">
+            <img src="Gambar/gambar_2.jpeg" alt="Pertanian Modern FarmGenZet" class="w-full h-full object-cover opacity-30">
+        </div>
+        
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 md:py-32">
+            <div class="max-w-2xl">
+                <span class="inline-block bg-green-600/80 text-green-50 text-xs sm:text-sm font-semibold px-3 py-1 rounded-full mb-6 uppercase tracking-wider">
+                    Ekosistem Agribisnis Digital
+                </span>
+                <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold leading-tight mb-6">
+                    Menghubungkan Petani Lokal dengan <span class="text-green-400">Pasar Modern</span>
+                </h1>
+                <p class="text-lg sm:text-xl text-gray-200 mb-10 leading-relaxed">
+                    FarmGenZet adalah platform rantai pasok pertanian yang mempermudah distribusi hasil panen berkualitas tinggi langsung dari kebun petani ke bisnis kuliner, supermarket, dan konsumen akhir dengan harga yang adil.
+                </p>
+                <div class="flex flex-wrap gap-4">
+                    <a href="#produk" class="bg-green-500 hover:bg-green-600 text-white font-bold px-7 py-3.5 rounded-xl transition shadow-lg flex items-center gap-2">
+                        <i class="fa-solid fa-basket-shopping"></i> Lihat Produk Tani
+                    </a>
+                    <a href="#statistik" class="bg-white/10 hover:bg-white/20 backdrop-blur-sm border border-white/30 text-white font-semibold px-7 py-3.5 rounded-xl transition flex items-center gap-2">
+                        <i class="fa-solid fa-chart-line"></i> Data & Performa
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. STATISTIK SINGKAT -->
+    <section class="bg-white border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                <div class="p-4 rounded-xl hover:bg-green-50 transition">
+                    <p class="text-3xl sm:text-4xl font-extrabold text-green-600">500+</p>
+                    <p class="text-gray-600 text-sm sm:text-base mt-1 font-medium">Mitra Petani Aktif</p>
+                </div>
+                <div class="p-4 rounded-xl hover:bg-green-50 transition">
+                    <p class="text-3xl sm:text-4xl font-extrabold text-green-600">120+</p>
+                    <p class="text-gray-600 text-sm sm:text-base mt-1 font-medium">Klien Bisnis & Horeka</p>
+                </div>
+                <div class="p-4 rounded-xl hover:bg-green-50 transition">
+                    <p class="text-3xl sm:text-4xl font-extrabold text-green-600">50 Ton</p>
+                    <p class="text-gray-600 text-sm sm:text-base mt-1 font-medium">Distribusi per Bulan</p>
+                </div>
+                <div class="p-4 rounded-xl hover:bg-green-50 transition">
+                    <p class="text-3xl sm:text-4xl font-extrabold text-green-600">15+</p>
+                    <p class="text-gray-600 text-sm sm:text-base mt-1 font-medium">Kota Jangkauan</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. SECTION: DATA & STATISTIK (Interaktif dengan Chart.js) -->
+    <section id="statistik" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <h2 class="text-green-600 font-semibold text-sm uppercase tracking-wider mb-2">Transparansi Data</h2>
+                <h3 class="text-3xl sm:text-4xl font-bold text-gray-900">Statistik Distribusi & Komoditas 2026</h3>
+                <p class="text-gray-600 mt-3">Pertumbuhan serapan hasil panen petani lokal melalui ekosistem FarmGenZet sepanjang tahun.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Grafik 1: Tren Volume Distribusi Bulanan -->
+                <div class="lg:col-span-2 bg-white p-6 sm:p-8 rounded-2xl shadow-sm border border-gray-100">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between mb-6 gap-2">
+                        <div>
+                            <h4 class="text-lg font-bold text-gray-900">Volume Distribusi Hasil Panen</h4>
+                            <p class="text-sm text-gray-500">Dalam satuan Ton per bulan</p>
+                        </div>
+                        <span class="inline-flex items-center gap-1.5 bg-green-100 text-green-700 text-xs font-semibold px-3 py-1 rounded-full w-fit">
+                            <i class="fa-solid fa-arrow-trend-up"></i> +28% YoY
+                        </span>
+                    </div>
+                    <div class="relative h-72 w-full">
+                        <canvas id="distributionChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Grafik 2: Komposisi Komoditas -->
+                <div class="bg-white p-6 sm:p-8 rounded-2xl shadow-sm border border-gray-100 flex flex-col justify-between">
+                    <div>
+                        <h4 class="text-lg font-bold text-gray-900 mb-1">Komposisi Komoditas</h4>
+                        <p class="text-sm text-gray-500 mb-6">Persentase distribusi berdasarkan kategori</p>
+                    </div>
+                    <div class="relative h-60 w-full flex items-center justify-center">
+                        <canvas id="commodityChart"></canvas>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-gray-100 grid grid-cols-2 gap-3 text-xs text-gray-600">
+                        <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-green-600"></span> Sayuran (45%)</div>
+                        <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-emerald-400"></span> Buah (25%)</div>
+                        <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-amber-400"></span> Beras & Palawija (20%)</div>
+                        <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-teal-600"></span> Rempah (10%)</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Baris Ringkasan Dampak -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8">
+                <div class="bg-green-700 text-white p-6 rounded-2xl flex items-center gap-4 shadow-sm">
+                    <div class="w-12 h-12 bg-white/15 rounded-xl flex items-center justify-center text-2xl shrink-0">
+                        <i class="fa-solid fa-seedling"></i>
+                    </div>
+                    <div>
+                        <p class="text-2xl font-extrabold">+32%</p>
+                        <p class="text-green-100 text-sm">Rata-rata kenaikan pendapatan petani mitra</p>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-2xl border border-gray-100 flex items-center gap-4 shadow-sm">
+                    <div class="w-12 h-12 bg-green-100 text-green-600 rounded-xl flex items-center justify-center text-2xl shrink-0">
+                        <i class="fa-solid fa-clock"></i>
+                    </div>
+                    <div>
+                        <p class="text-2xl font-extrabold text-gray-900">98,4%</p>
+                        <p class="text-gray-600 text-sm">Tingkat ketepatan waktu pengiriman B2B</p>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-2xl border border-gray-100 flex items-center gap-4 shadow-sm">
+                    <div class="w-12 h-12 bg-amber-100 text-amber-600 rounded-xl flex items-center justify-center text-2xl shrink-0">
+                        <i class="fa-solid fa-award"></i>
+                    </div>
+                    <div>
+                        <p class="text-2xl font-extrabold text-gray-900">&lt; 2%</p>
+                        <p class="text-gray-600 text-sm">Tingkat susut/retur hasil panen</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. SECTION: KATALOG PRODUK TANI (Dengan Filter Kategori) -->
+    <section id="produk" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+                <div>
+                    <h2 class="text-green-600 font-semibold text-sm uppercase tracking-wider mb-2">Katalog Segar</h2>
+                    <h3 class="text-3xl sm:text-4xl font-bold text-gray-900">Produk Tani Unggulan</h3>
+                    <p class="text-gray-600 mt-2">Dipanen langsung sesuai pesanan dengan standar sortir Grade A.</p>
+                </div>
+
+                <!-- Tombol Filter Kategori -->
+                <div class="flex flex-wrap gap-2" id="filter-buttons">
+                    <button data-filter="all" class="filter-btn active bg-green-600 text-white px-4 py-2 rounded-full text-sm font-medium transition">Semua</button>
+                    <button data-filter="sayuran" class="filter-btn bg-gray-100 text-gray-600 hover:bg-green-50 hover:text-green-600 px-4 py-2 rounded-full text-sm font-medium transition">Sayuran</button>
+                    <button data-filter="buah" class="filter-btn bg-gray-100 text-gray-600 hover:bg-green-50 hover:text-green-600 px-4 py-2 rounded-full text-sm font-medium transition">Buah</button>
+                    <button data-filter="beras" class="filter-btn bg-gray-100 text-gray-600 hover:bg-green-50 hover:text-green-600 px-4 py-2 rounded-full text-sm font-medium transition">Beras & Rempah</button>
+                </div>
+            </div>
+
+            <!-- Produk 1 -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" id="product-grid">
+                <!-- Produk 1 -->
+                <div class="product-card bg-gray-50 rounded-2xl overflow-hidden border border-gray-100 hover:shadow-lg transition flex flex-col" data-category="sayuran">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="Gambar/gambar_3.jpeg" alt="Tomat Cherry Segar" class="w-full h-full object-cover hover:scale-105 transition duration-300">
+                        <span class="absolute top-3 left-3 "></span>
+                    </div>
+                    <div class="p-5 flex flex-col flex-grow">
+                        <span class="text-xs text-green-600 font-semibold uppercase">Sayuran</span>
+                        <h4 class="text-lg font-bold text-gray-900 mt-1">Tomat Cherry Hidroponik</h4>
+                        <p class="text-sm text-gray-500 mt-1">Asal: Lembang, Bandung</p>
+                        <div class="mt-auto pt-4 flex items-center justify-between border-t border-gray-200/70">
+                            <div>
+                                <p class="text-xs text-gray-400">Harga Grosir</p>
+                                <p class="font-bold text-green-700">Rp 28.000<span class="text-xs font-normal text-gray-500">/kg</span></p>
+                            </div>
+                            <a href="https://wa.me/6289508151874?text=Halo%20FarmGenZet,%20saya%20ingin%20pesan%20Tomat%20Cherry%20Hidroponik." target="_blank" class="bg-green-600 hover:bg-green-700 text-white p-2.5 rounded-xl transition" title="Pesan via WhatsApp">
+                                <i class="fa-brands fa-whatsapp text-lg"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Produk 2 -->
+                <div class="product-card bg-gray-50 rounded-2xl overflow-hidden border border-gray-100 hover:shadow-lg transition flex flex-col" data-category="sayuran">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="Gambar/gambar_4.jpeg" alt="Cabai Merah Keriting" class="w-full h-full object-cover hover:scale-105 transition duration-300">
+                        <span class="absolute top-3 left-3 "></span>
+                    </div>
+                    <div class="p-5 flex flex-col flex-grow">
+                        <span class="text-xs text-green-600 font-semibold uppercase">Sayuran</span>
+                        <h4 class="text-lg font-bold text-gray-900 mt-1">Cabai Merah Keriting</h4>
+                        <p class="text-sm text-gray-500 mt-1">Asal: Garut, Jawa Barat</p>
+                        <div class="mt-auto pt-4 flex items-center justify-between border-t border-gray-200/70">
+                            <div>
+                                <p class="text-xs text-gray-400">Harga Grosir</p>
+                                <p class="font-bold text-green-700">Rp 42.000<span class="text-xs font-normal text-gray-500">/kg</span></p>
+                            </div>
+                            <a href="https://wa.me/6289508151874?text=Halo%20FarmGenZet,%20saya%20ingin%20pesan%20Cabai%20Merah%20Keriting." target="_blank" class="bg-green-600 hover:bg-green-700 text-white p-2.5 rounded-xl transition" title="Pesan via WhatsApp">
+                                <i class="fa-brands fa-whatsapp text-lg"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Produk 3 -->
+                <div class="product-card bg-gray-50 rounded-2xl overflow-hidden border border-gray-100 hover:shadow-lg transition flex flex-col" data-category="buah">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="Gambar/gambar_5.jpeg" alt="Alpukat Mentega" class="w-full h-full object-cover hover:scale-105 transition duration-300">
+                        <span class="absolute top-3 left-3 "></span>
+                    </div>
+                    <div class="p-5 flex flex-col flex-grow">
+                        <span class="text-xs text-green-600 font-semibold uppercase">Buah</span>
+                        <h4 class="text-lg font-bold text-gray-900 mt-1">Alpukat Mentega Super</h4>
+                        <p class="text-sm text-gray-500 mt-1">Asal: Wonosobo, Jateng</p>
+                        <div class="mt-auto pt-4 flex items-center justify-between border-t border-gray-200/70">
+                            <div>
+                                <p class="text-xs text-gray-400">Harga Grosir</p>
+                                <p class="font-bold text-green-700">Rp 32.000<span class="text-xs font-normal text-gray-500">/kg</span></p>
+                            </div>
+                            <a href="https://wa.me/6289508151874?text=Halo%20FarmGenZet,%20saya%20ingin%20pesan%20Alpukat%20Mentega%20Super." target="_blank" class="bg-green-600 hover:bg-green-700 text-white p-2.5 rounded-xl transition" title="Pesan via WhatsApp">
+                                <i class="fa-brands fa-whatsapp text-lg"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Produk 4 -->
+                <div class="product-card bg-gray-50 rounded-2xl overflow-hidden border border-gray-100 hover:shadow-lg transition flex flex-col" data-category="beras">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="Gambar/gambar_6.jpeg" alt="Beras Organik Pandan Wangi" class="w-full h-full object-cover hover:scale-105 transition duration-300">
+                        <span class="absolute top-3 left-3 "></span>
+                    </div>
+                    <div class="p-5 flex flex-col flex-grow">
+                        <span class="text-xs text-green-600 font-semibold uppercase">Beras & Rempah</span>
+                        <h4 class="text-lg font-bold text-gray-900 mt-1">Beras Pandan Wangi</h4>
+                        <p class="text-sm text-gray-500 mt-1">Asal: Cianjur, Jawa Barat</p>
+                        <div class="mt-auto pt-4 flex items-center justify-between border-t border-gray-200/70">
+                            <div>
+                                <p class="text-xs text-gray-400">Harga Grosir</p>
+                                <p class="font-bold text-green-700">Rp 17.500<span class="text-xs font-normal text-gray-500">/kg</span></p>
+                            </div>
+                            <a href="https://wa.me/6289508151874?text=Halo%20FarmGenZet,%20saya%20ingin%20pesan%20Beras%20Pandan%20Wangi." target="_blank" class="bg-green-600 hover:bg-green-700 text-white p-2.5 rounded-xl transition" title="Pesan via WhatsApp">
+                                <i class="fa-brands fa-whatsapp text-lg"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <p class="text-center text-xs text-gray-500 mt-8">*Harga dapat berubah mengikuti musim panen & volume pemesanan. Hubungi tim kami untuk daftar harga (price list) B2B lengkap.</p>
+        </div>
+    </section>
+
+    <!-- 6. SECTION: TENTANG KAMI -->
+    <section id="tentang" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="rounded-2xl overflow-hidden shadow-xl">
+                    <img src="Gambar/gambar_1.jpeg" onerror="this.src='FarmGenZet'" alt="Petani Memanen Sayuran" class="w-full h-80 sm:h-96 object-cover">
+                </div>
+                <div>
+                    <h2 class="text-green-600 font-semibold text-sm uppercase tracking-wider mb-2">Tentang Kami</h2>
+                    <h3 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-6">Mewujudkan Pertanian yang Lebih Sejahtera & Transparan</h3>
+                    <p class="text-gray-600 mb-4 leading-relaxed">
+                        FarmGenZet hadir untuk memotong rantai distribusi yang terlalu panjang. Dengan teknologi dan manajemen logistik yang efisien, petani mendapatkan kepastian serapan panen dengan harga terbaik, sementara pembeli mendapatkan pasokan yang segar setiap hari.
+                    </p>
+                    <ul class="space-y-3 mt-6">
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-circle-check text-green-600 mt-1"></i>
+                            <span class="text-gray-700">Jaminan kesegaran langsung dari kebun ke tempat Anda.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-circle-check text-green-600 mt-1"></i>
+                            <span class="text-gray-700">Harga stabil dan transparan tanpa perantara berlebih.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-circle-check text-green-600 mt-1"></i>
+                            <span class="text-gray-700">Pendampingan standar kualitas (grading) bagi petani.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. SECTION: LAYANAN & ALUR KEMITRAAN -->
+    <section id="layanan" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <h2 class="text-green-600 font-semibold text-sm uppercase tracking-wider mb-2">Layanan Kami</h2>
+                <h3 class="text-3xl sm:text-4xl font-bold text-gray-900">Solusi Terpadu untuk Kebutuhan Agribisnis</h3>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-gray-50 p-8 rounded-2xl border border-gray-100 hover:shadow-lg transition">
+                    <div class="w-14 h-14 bg-green-100 text-green-600 rounded-xl flex items-center justify-center text-2xl mb-6">
+                        <i class="fa-solid fa-truck-fast"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-gray-900 mb-3">Pasokan B2B & Horeka</h4>
+                    <p class="text-gray-600 leading-relaxed">
+                        Suplai rutin sayuran, buah, dan bahan pangan segar untuk restoran, hotel, katering, dan supermarket dengan jadwal pengiriman tepat waktu.
+                    </p>
+                </div>
+
+                <div class="bg-gray-50 p-8 rounded-2xl border border-gray-100 hover:shadow-lg transition">
+                    <div class="w-14 h-14 bg-green-100 text-green-600 rounded-xl flex items-center justify-center text-2xl mb-6">
+                        <i class="fa-solid fa-handshake"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-gray-900 mb-3">Kemitraan Petani</h4>
+                    <p class="text-gray-600 leading-relaxed">
+                        Program contract farming yang memberikan kepastian pembelian hasil panen serta pendampingan budidaya yang berkelanjutan.
+                    </p>
+                </div>
+
+                <div class="bg-gray-50 p-8 rounded-2xl border border-gray-100 hover:shadow-lg transition">
+                    <div class="w-14 h-14 bg-green-100 text-green-600 rounded-xl flex items-center justify-center text-2xl mb-6">
+                        <i class="fa-solid fa-box-open"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-gray-900 mb-3">Pengemasan & Grading</h4>
+                    <p class="text-gray-600 leading-relaxed">
+                        Proses sortir kualitas yang ketat dan pengemasan standar ritel modern untuk menjaga daya tahan produk selama perjalanan.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Alur Kemitraan Singkat -->
+            <div class="mt-20 bg-green-50 rounded-3xl p-8 sm:p-12 border border-green-100">
+                <h4 class="text-2xl font-bold text-gray-900 text-center mb-10">3 Langkah Mudah Bermitra</h4>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+                    <div>
+                        <div class="w-12 h-12 bg-green-600 text-white rounded-full flex items-center justify-center font-bold text-lg mx-auto mb-4">1</div>
+                        <h5 class="font-bold text-gray-900 mb-2">Konsultasi Kebutuhan</h5>
+                        <p class="text-sm text-gray-600">Hubungi tim kami untuk diskusi jenis komoditas, volume, atau penawaran hasil panen.</p>
+                    </div>
+                    <div>
+                        <div class="w-12 h-12 bg-green-600 text-white rounded-full flex items-center justify-center font-bold text-lg mx-auto mb-4">2</div>
+                        <h5 class="font-bold text-gray-900 mb-2">Kesepakatan & Jadwal</h5>
+                        <p class="text-sm text-gray-600">Penentuan harga transparan, standar kualitas (grading), serta jadwal pengiriman rutin.</p>
+                    </div>
+                    <div>
+                        <div class="w-12 h-12 bg-green-600 text-white rounded-full flex items-center justify-center font-bold text-lg mx-auto mb-4">3</div>
+                        <h5 class="font-bold text-gray-900 mb-2">Distribusi Terpantau</h5>
+                        <p class="text-sm text-gray-600">Hasil panen dikirim segar tepat waktu dengan laporan kualitas yang rapi.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. SECTION: TESTIMONI -->
+    <section class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <h2 class="text-green-600 font-semibold text-sm uppercase tracking-wider mb-2">Testimoni</h2>
+                <h3 class="text-3xl sm:text-4xl font-bold text-gray-900">Kata Mereka Tentang FarmGenZet</h3>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100">
+                    <div class="flex text-amber-400 mb-4">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-gray-600 italic mb-6">"Sejak bermitra dengan FarmGenZet, hasil panen cabai dan tomat kami tidak pernah bingung mencari pembeli. Pembayaran juga tepat waktu dan transparan."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-11 h-11 bg-green-100 text-green-700 rounded-full flex items-center justify-center font-bold">HS</div>
+                        <div>
+                            <p class="font-bold text-gray-900 text-sm">Hendra Saputra</p>
+                            <p class="text-xs text-gray-500">Kelompok Tani Harapan, Garut</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100">
+                    <div class="flex text-amber-400 mb-4">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-gray-600 italic mb-6">"Kualitas sayur untuk restoran kami jauh lebih segar dan ukurannya seragam karena sudah melalui proses grading. Sangat membantu efisiensi dapur."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-11 h-11 bg-green-100 text-green-700 rounded-full flex items-center justify-center font-bold">RN</div>
+                        <div>
+                            <p class="font-bold text-gray-900 text-sm">Rina Novita</p>
+                            <p class="text-xs text-gray-500">Purchasing Manager, Resto Rasa Nusantara</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 9. SECTION: KONTAK & FORMULIR KEMITRAAN -->
+    <section id="kontak" class="py-20 bg-green-700 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold mb-6">Siap Berkolaborasi dengan FarmGenZet?</h2>
+                    <p class="text-green-100 text-lg mb-8">
+                        Baik Anda seorang petani yang ingin memperluas pasar, maupun pemilik bisnis yang mencari pasokan segar terbaik, tim kami siap membantu Anda.
+                    </p>
+                    <div class="space-y-4">
+                        <a href="https://wa.me/6289508151874?text=Halo%20Admin%20FarmGenZet,%20saya%20mau%20tanya%20lebih%20lanjut." target="_blank" class="bg-white text-green-700 hover:bg-gray-100 font-bold px-6 py-4 rounded-xl transition shadow-lg inline-flex items-center gap-3 w-full sm:w-auto justify-center">
+                            <i class="fa-brands fa-whatsapp text-xl text-green-600"></i> +62 895-0815-1874
+                        </a>
+                        <br class="hidden sm:block">
+                        <a href="mailto:fawazalmusyaffa26@gmail.com?subject=Kemitraan%20FarmGenZet" class="bg-green-800 hover:bg-green-900 text-white font-semibold px-6 py-4 rounded-xl transition inline-flex items-center gap-3 border border-green-600 w-full sm:w-auto justify-center">
+                            <i class="fa-regular fa-envelope text-xl"></i> fawazalmusyaffa26@gmail.com
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Form Pesan Cepat ke WhatsApp -->
+                <div class="bg-white text-gray-800 p-8 rounded-2xl shadow-xl">
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">Kirim Pesan Cepat</h3>
+                    <p class="text-sm text-gray-500 mb-6">Isi formulir ini dan pesan Anda akan langsung diteruskan ke WhatsApp kami.</p>
+                    <form id="wa-form" class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Nama Lengkap / Usaha</label>
+                            <input type="text" id="wa-name" required placeholder="Contoh: Budi - Resto Segar" class="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:ring-2 focus:ring-green-500 focus:border-green-500 outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Peran Anda</label>
+                            <select id="wa-role" class="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:ring-2 focus:ring-green-500 focus:border-green-500 outline-none bg-white">
+                                <option value="Pembeli B2B / Horeka">Pembeli B2B / Restoran / Supermarket</option>
+                                <option value="Petani / Kelompok Tani">Petani / Kelompok Tani (Ingin Bermitra)</option>
+                                <option value="Konsumen Akhir">Pembelian Rumah Tangga</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Kebutuhan / Pesan</label>
+                            <textarea id="wa-message" rows="3" required placeholder="Tuliskan komoditas atau pertanyaan Anda..." class="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:ring-2 focus:ring-green-500 focus:border-green-500 outline-none"></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-3 rounded-xl transition flex items-center justify-center gap-2 shadow-md">
+                            <i class="fa-brands fa-whatsapp text-lg"></i> Kirim via WhatsApp
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 10. FOOTER -->
+    <footer class="bg-gray-900 text-gray-400 py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="flex items-center space-x-2">
+                <i class="fa-solid fa-leaf text-green-500"></i>
+                <span class="text-white font-bold text-lg">FarmGenZet</span>
+            </div>
+            <p class="text-sm text-center md:text-left">&copy; 2026 FarmGenZet (farmgenzet.com). Hak Cipta Dilindungi.</p>
+            <div class="flex space-x-5">
+                <a href="https://wa.me/6289508151874" target="_blank" class="hover:text-white transition"><i class="fa-brands fa-whatsapp text-xl"></i></a>
+                <a href="mailto:fawazalmusyaffa26@gmail.com" class="hover:text-white transition"><i class="fa-regular fa-envelope text-xl"></i></a>
+                <a href="https://instagram.com" target="_blank" class="hover:text-white transition"><i class="fa-brands fa-instagram text-xl"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // 1. Toggle Menu Mobile
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+        const mobileLinks = menu.querySelectorAll('a');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => menu.classList.add('hidden'));
+        });
+
+        // 2. Grafik Distribusi Bulanan (Bar/Line Chart)
+        const ctxDist = document.getElementById('distributionChart').getContext('2d');
+        new Chart(ctxDist, {
+            type: 'bar',
+            data: {
+                labels: ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'],
+                datasets: [{
+                    label: 'Volume Distribusi (Ton)',
+                    data: [28, 31, 35, 33, 39, 42, 40, 45, 47, 49, 52, 56],
+                    backgroundColor: '#16a34a',
+                    hoverBackgroundColor: '#15803d',
+                    borderRadius: 6,
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        grid: { color: '#f3f4f6' }
+                    },
+                    x: {
+                        grid: { display: false }
+                    }
+                }
+            }
+        });
+
+        // 3. Grafik Komposisi Komoditas (Doughnut Chart)
+        const ctxComm = document.getElementById('commodityChart').getContext('2d');
+        new Chart(ctxComm, {
+            type: 'doughnut',
+            data: {
+                labels: ['Sayuran', 'Buah', 'Beras & Palawija', 'Rempah'],
+                datasets: [{
+                    data: [45, 25, 20, 10],
+                    backgroundColor: ['#16a34a', '#34d399', '#fbbf24', '#0d9488'],
+                    borderWidth: 0,
+                    hoverOffset: 6
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                cutout: '68%',
+                plugins: {
+                    legend: { display: false }
+                }
+            }
+        });
+
+        // 4. Filter Kategori Produk Tani
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const productCards = document.querySelectorAll('.product-card');
+
+        filterBtns.forEach(button => {
+            button.addEventListener('click', () => {
+                filterBtns.forEach(b => {
+                    b.classList.remove('bg-green-600', 'text-white');
+                    b.classList.add('bg-gray-100', 'text-gray-600');
+                });
+                button.classList.remove('bg-gray-100', 'text-gray-600');
+                button.classList.add('bg-green-600', 'text-white');
+
+                const filter = button.getAttribute('data-filter');
+                productCards.forEach(card => {
+                    if (filter === 'all' || card.getAttribute('data-category') === filter) {
+                        card.classList.remove('hidden');
+                    } else {
+                        card.classList.add('hidden');
+                    }
+                });
+            });
+        });
+
+        // 5. Formulir Kirim Pesan ke WhatsApp
+        document.getElementById('wa-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('wa-name').value.trim();
+            const role = document.getElementById('wa-role').value;
+            const message = document.getElementById('wa-message').value.trim();
+            const text = `Halo FarmGenZet,%0A%0ANama/Usaha: ${encodeURIComponent(name)}%0APeran: ${encodeURIComponent(role)}%0APesan: ${encodeURIComponent(message)}`;
+            window.open(`https://wa.me/6289508151874?text=${text}`, '_blank');
+        });
+    </script>
+
+</body>
+</html>
